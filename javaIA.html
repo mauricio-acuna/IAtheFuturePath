@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Java + IA — Herramientas, SDKs y Plataformas</title>
+  <style>
+    :root{--bg:#f6f8fb; --card:#ffffff; --muted:#64748b; --accent:#2563eb; --border:#e6eef8}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0f1724;margin:0;padding:18px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    h1{font-size:1.25rem;margin:0}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+    section{margin-top:18px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+    h2{margin:0 0 8px;font-size:1.05rem;color:var(--accent)}
+    h3{margin:0 0 6px;font-size:.98rem}
+    p.small{margin:6px 0;color:var(--muted);font-size:.94rem}
+    ul{margin:8px 0 0 18px}
+    a{color:var(--accent);text-decoration:none}
+    .tool {margin-bottom:10px}
+    .meta{font-size:.86rem;color:var(--muted);margin-top:6px}
+    footer{margin-top:22px;color:var(--muted);font-size:.9rem}
+    .label{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef6ff;color:var(--accent);font-size:.78rem;border:1px solid #e1f0ff;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Java + IA — Herramientas, frameworks, SDKs y plataformas</h1>
+        <p class="lead">Guía concisa para arquitectos y developers Java que quieren integrar IA sin salir del ecosistema JVM.</p>
+      </div>
+      <div class="label">Visión técnica y casos de uso</div>
+    </header>
+
+    <section id="sdks-llm" class="card">
+      <h2>SDKs de LLMs</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card tool">
+          <h3>OpenAI Java SDK</h3>
+          <p class="small"><a href="https://github.com/openai/openai-java" target="_blank" rel="noopener">GitHub / openai-java</a></p>
+          <p class="meta">Descripción: Cliente oficial para llamadas a Chat/Completions, embeddings y function-calling. Caso de uso: microservicio Java que envía prompts, procesa respuestas y registra trazabilidad.</p>
+        </div>
+        <div class="card tool">
+          <h3>Azure OpenAI (Java)</h3>
+          <p class="small"><a href="https://learn.microsoft.com/en-us/java/api/overview/azure/ai-openai-readme?view=azure-java-preview" target="_blank" rel="noopener">Docs Azure OpenAI (Java)</a></p>
+          <p class="meta">Descripción: SDK adaptado al servicio Azure (compliance, gobernanza corporativa). Caso de uso: integrar LLMs en aplicaciones enterprise con requisitos de seguridad y firewall.</p>
+        </div>
+        <div class="card tool">
+          <h3>Vertex AI — Java client</h3>
+          <p class="small"><a href="https://cloud.google.com/vertex-ai/docs/reference/libraries" target="_blank" rel="noopener">Vertex AI client libraries</a></p>
+          <p class="meta">Descripción: Cliente Java para modelos generativos y embeddings en GCP. Caso de uso: pipelines de ML en entornos GCP, evaluación y despliegue de modelos gestionados.</p>
+        </div>
+        <div class="card tool">
+          <h3>AWS SDK (Bedrock &amp; SageMaker)</h3>
+          <p class="small"><a href="https://aws.amazon.com/sdk-for-java/" target="_blank" rel="noopener">AWS SDK for Java</a></p>
+          <p class="meta">Descripción: Integración con Bedrock (servicios generativos) y SageMaker endpoints. Caso de uso: servicio Java que llama modelos gestionados en AWS, con IAM y VPC.</p>
+        </div>
+        <div class="card tool">
+          <h3>Text Generation Inference (TGI) — HTTP</h3>
+          <p class="small"><a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">TGI GitHub</a></p>
+          <p class="meta">Descripción: Servidor de inferencia de HF, accesible por HTTP; desde Java se consume como cualquier API REST. Caso de uso: self-hosting de modelos abiertos y políticas de datos internas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ml-java" style="margin-top:14px">
+      <h2>Frameworks ML nativos en Java</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card tool">
+          <h3>Deep Java Library (DJL)</h3>
+          <p class="small"><a href="https://docs.djl.ai/" target="_blank" rel="noopener">Docs DJL</a> • <a href="https://github.com/deepjavalibrary/djl" target="_blank" rel="noopener">GitHub</a></p>
+          <p class="meta">Descripción: API Java para cargar y servir modelos (PyTorch/TensorFlow/ONNX). Caso de uso: inferencia de embeddings y modelos de clasificación directamente en JVM.</p>
+        </div>
+        <div class="card tool">
+          <h3>Deeplearning4j (DL4J) &amp; ND4J</h3>
+          <p class="small"><a href="https://deeplearning4j.konduit.ai/" target="_blank" rel="noopener">DL4J Docs</a></p>
+          <p class="meta">Descripción: Framework de deep learning para JVM con soporte para entrenamiento e inferencia. Caso de uso: modelos específicos de negocio integrados en pipelines Java/Scala.</p>
+        </div>
+        <div class="card tool">
+          <h3>Tribuo</h3>
+          <p class="small"><a href="https://tribuo.org/" target="_blank" rel="noopener">Tribuo</a></p>
+          <p class="meta">Descripción: Librería ML de Oracle para clasificación, regresión y clustering en Java. Caso de uso: modelos clásicos (XGBoost, RandomForest) integrados con pipelines empresariales.</p>
+        </div>
+        <div class="card tool">
+          <h3>SMILE</h3>
+          <p class="small"><a href="https://haifengl.github.io/" target="_blank" rel="noopener">SMILE</a></p>
+          <p class="meta">Descripción: Algoritmos ML y herramientas estadísticas en Java. Caso de uso: análisis exploratorio y modelos de scoring en tiempo real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cloud" style="margin-top:14px">
+      <h2>Integración con Cloud AI (Vertex, Bedrock, Azure, otros)</h2>
+      <div class="card" style="margin-top:10px">
+        <h3>Google Vertex AI</h3>
+        <p class="small"><a href="https://cloud.google.com/vertex-ai" target="_blank" rel="noopener">Vertex AI — official</a></p>
+        <p class="meta">Descripción: Plataforma gestionada para ML/GenAI; SDKs Java disponibles. Caso de uso: despliegue de endpoints, gestión de datos y MLOps en GCP.</p>
+
+        <h3>AWS Bedrock &amp; SageMaker</h3>
+        <p class="small"><a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS Bedrock</a> • <a href="https://aws.amazon.com/sagemaker/" target="_blank" rel="noopener">SageMaker</a></p>
+        <p class="meta">Descripción: Bedrock para modelos generativos gestionados; SageMaker para entrenamiento y hosting. Caso de uso: integración en arquitecturas con alta seguridad y escala.</p>
+
+        <h3>Azure AI / Azure OpenAI</h3>
+        <p class="small"><a href="https://learn.microsoft.com/azure/ai-services/" target="_blank" rel="noopener">Azure AI platform</a></p>
+        <p class="meta">Descripción: APIs gestionadas y SDKs Java. Caso de uso: cumplimiento normativo y privacidad para empresas.</p>
+      </div>
+    </section>
+
+    <section id="nlp-vector" style="margin-top:14px">
+      <h2>NLP y Bases de Datos Vectoriales</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card tool">
+          <h3>Apache Lucene (Vector search)</h3>
+          <p class="small"><a href="https://lucene.apache.org/" target="_blank" rel="noopener">Lucene</a></p>
+          <p class="meta">Descripción: Biblioteca de búsqueda en JVM con soporte de vectores (KNN/HNSW). Caso de uso: búsqueda semántica embebida en aplicaciones Java sin servicio externo.</p>
+        </div>
+        <div class="card tool">
+          <h3>OpenSearch / Elasticsearch (k-NN)</h3>
+          <p class="small"><a href="https://opensearch.org/" target="_blank" rel="noopener">OpenSearch</a> • <a href="https://www.elastic.co/" target="_blank" rel="noopener">Elastic</a></p>
+          <p class="meta">Descripción: Búsqueda full-text + vectorial. Caso de uso: RAG en microservicios Java con re-ranking y aggregations.</p>
+        </div>
+        <div class="card tool">
+          <h3>Qdrant</h3>
+          <p class="small"><a href="https://qdrant.tech/" target="_blank" rel="noopener">Qdrant Docs</a></p>
+          <p class="meta">Descripción: Vector DB con filtrado estructurado; clientes HTTP/gRPC integrables desde Java. Caso de uso: indexar embeddings de documentos y búsqueda con metadata.</p>
+        </div>
+        <div class="card tool">
+          <h3>Milvus</h3>
+          <p class="small"><a href="https://milvus.io/" target="_blank" rel="noopener">Milvus</a></p>
+          <p class="meta">Descripción: Vector DB escalable pensado para producción. Caso de uso: pipelines de RAG con grandes volúmenes de embeddings.</p>
+        </div>
+        <div class="card tool">
+          <h3>Pinecone (servicio)</h3>
+          <p class="small"><a href="https://www.pinecone.io/" target="_blank" rel="noopener">Pinecone</a></p>
+          <p class="meta">Descripción: Vector DB gestionada; integración vía HTTP desde Java. Caso de uso: prototipos rápidos y productos con escalado automático.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision-ocr" style="margin-top:14px">
+      <h2>Visión por computador / OCR</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card tool">
+          <h3>OpenCV (Java)</h3>
+          <p class="small"><a href="https://opencv.org/" target="_blank" rel="noopener">OpenCV</a></p>
+          <p class="meta">Descripción: Biblioteca para CV con bindings Java. Caso de uso: preprocesado de imágenes, detección de objetos y pipelines de visión embedidos en servidores Java.</p>
+        </div>
+        <div class="card tool">
+          <h3>Tess4J (Tesseract para Java)</h3>
+          <p class="small"><a href="https://github.com/nguyenq/tess4j" target="_blank" rel="noopener">Tess4J GitHub</a></p>
+          <p class="meta">Descripción: Wrapper Java para Tesseract OCR. Caso de uso: extracción de texto en facturas y documentos en backends Java.</p>
+        </div>
+        <div class="card tool">
+          <h3>Google Vision / AWS Rekognition</h3>
+          <p class="small"><a href="https://cloud.google.com/vision" target="_blank" rel="noopener">Google Vision</a> • <a href="https://aws.amazon.com/rekognition/" target="_blank" rel="noopener">AWS Rekognition</a></p>
+          <p class="meta">Descripción: Servicios gestionados para OCR y detección. Caso de uso: extracción y clasificación rápida sin gestionar modelos propios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mlops" style="margin-top:14px">
+      <h2>MLOps y despliegue</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card tool">
+          <h3>MLflow (serving + tracking)</h3>
+          <p class="small"><a href="https://mlflow.org/" target="_blank" rel="noopener">MLflow</a></p>
+          <p class="meta">Descripción: Tracking, packaging y serving de modelos; Java puede consumir endpoints MLflow o usar REST API. Caso de uso: registro de experimentos y reproducibilidad en equipos Java.</p>
+        </div>
+        <div class="card tool">
+          <h3>KServe / KFServing</h3>
+          <p class="small"><a href="https://kserve.github.io/website/" target="_blank" rel="noopener">KServe</a></p>
+          <p class="meta">Descripción: Inference serving en Kubernetes. Caso de uso: despliegue de modelos escalables y A/B testing integrados con arquitectura Java en k8s.</p>
+        </div>
+        <div class="card tool">
+          <h3>BentoML / Cortex</h3>
+          <p class="small"><a href="https://www.bentoml.com/" target="_blank" rel="noopener">BentoML</a></p>
+          <p class="meta">Descripción: Empaquetado y serving de modelos (principalmente Python), pero interoperable vía REST/GRPC con servicios Java. Caso de uso: servir modelos Python + backend Java que consume las APIs.</p>
+        </div>
+        <div class="card tool">
+          <h3>Argo Workflows / Tekton</h3>
+          <p class="small"><a href="https://argoproj.github.io/" target="_blank" rel="noopener">Argo Workflows</a></p>
+          <p class="meta">Descripción: Orquestación de pipelines CI/CD y ML. Caso de uso: pipelines de training/evaluación que terminan desplegando microservicios Java.</p>
+        </div>
+        <div class="card tool">
+          <h3>Prometheus &amp; Grafana</h3>
+          <p class="small"><a href="https://prometheus.io/" target="_blank" rel="noopener">Prometheus</a> • <a href="https://grafana.com/" target="_blank" rel="noopener">Grafana</a></p>
+          <p class="meta">Descripción: Monitorización y alertas para endpoints de inferencia y métricas JVM. Caso de uso: medir latencias, error rates y coste por inferencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos-uso" style="margin-top:14px">
+      <h2>Casos de uso empresariales (ejemplos concretos)</h2>
+      <div class="card" style="margin-top:10px">
+        <ul>
+          <li><strong>RAG para documentación interna:</strong> embeddings (DJL/OpenAI) + Qdrant/Milvus + servicio Java que maneja queries y audit logs.</li>
+          <li><strong>Automatización de soporte:</strong> OpenAI/Azure + orchestrator (LangChain4j) + handoff humano.</li>
+          <li><strong>Extracción de datos en finanzas:</strong> OCR (Tess4J) + NER + modelos de scoring en Tribuo/DJL.</li>
+          <li><strong>Search semántica en código:</strong> indexar repos con embeddings y Lucene/Opensearch para mejorar developer UX.</li>
+          <li><strong>Model serving en k8s:</strong> entrenar en Python, empaquetar con MLflow/BentoML y exponer a clientes Java vía REST/GRPC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tendencias" style="margin-top:14px">
+      <h2>Tendencias futuras — ¿qué debe aprender un Java Developer?</h2>
+      <div class="card" style="margin-top:10px">
+        <ul>
+          <li><strong>Inferencia eficiente en JVM:</strong> optimizaciones ONNX/FlashAttention/DJL y knowledge of quantization/CPU-GPU balance.</li>
+          <li><strong>RAG y LLMOps:</strong> pipelines de ingestión, evaluación de hallucinations, métricas de groundedness y gobernanza de prompts.</li>
+          <li><strong>Modelos pequeños y LoRA/PEFT:</strong> cómo adaptar modelos abiertos y servirse self-hosted (TGI, Ollama).</li>
+          <li><strong>Multimodal y visión integrada:</strong> manejo de texto+imagen+audio y cómo integrarlos desde Java (OpenCV + embeddings multimodales).</li>
+          <li><strong>Privacidad y ML legal:</strong> técnicas de data minimization, differential privacy y enmascarado en pipelines Java.</li>
+          <li><strong>Observabilidad y costes:</strong> instrumentar endpoints LLM para costo por request y latencia; establecer runbooks.</li>
+          <li><strong>Interoperabilidad:</strong> diseñar microservicios y contratos (OpenAPI/gRPC) para comunicar modelos (Python/Rust) con backends Java.</li>
+        </ul>
+        <p class="meta">Recomendación: empezar por dominar integración (SDKs + vector DB) y luego avanzar a MLOps y hardening.</p>
+      </div>
+    </section>
+
+    <footer style="margin-top:20px">
+      <p class="small">Documento orientado a arquitectos y developers Java. Enlaces oficiales y proyectos open source indicados para facilitar la evaluación técnica. Si quieres, genero una versión filtrada para Spring Boot o Quarkus con ejemplos de código.</p>
+    </footer>
+  </div>
+</body>
+</html>

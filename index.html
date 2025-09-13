@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>IA para Java Developers — Portal de Recursos</title>
+  <style>
+    :root{
+      --bg: linear-gradient(135deg, #0b1016 0%, #0f1720 50%, #0b0f14 100%);
+      --card: #0f1720;
+      --card-hover: #121a26;
+      --muted: #95a3b8;
+      --text: #eaf2fb;
+      --accent: #66e0ff;
+      --accent2: #a27bff;
+      --border: #172233;
+      --success: #2ecc71;
+      --warning: #f1c40f;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 40px 0 60px;
+      background: radial-gradient(800px 400px at 50% -20%, rgba(102, 224, 255, 0.08), transparent),
+                  radial-gradient(600px 300px at 80% -10%, rgba(162, 123, 255, 0.06), transparent);
+      border-radius: 20px;
+      margin-bottom: 40px;
+      border: 1px solid var(--border);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    
+    .stat {
+      text-align: center;
+      padding: 15px 20px;
+      background: rgba(15, 23, 32, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    
+    .resource-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .resource-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .resource-card:hover::before {
+      opacity: 1;
+    }
+    
+    .resource-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .icon-roadmap { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .icon-training { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .icon-opportunities { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .icon-tools { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    
+    .resource-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    
+    .resource-description {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .resource-type {
+      background: rgba(102, 224, 255, 0.1);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(102, 224, 255, 0.2);
+    }
+    
+    .resource-duration {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b1016;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    
+    .resource-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 224, 255, 0.3);
+    }
+    
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    
+    .feature-tag {
+      background: rgba(162, 123, 255, 0.1);
+      color: var(--accent2);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(162, 123, 255, 0.2);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .stats { gap: 15px; }
+      .stat { padding: 12px 16px; }
+      .resources-grid { grid-template-columns: 1fr; gap: 20px; }
+      .resource-card { padding: 20px; }
+      .footer-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>IA para Java Developers</h1>
+      <p class="subtitle">
+        Portal completo de recursos, guías y herramientas para desarrolladores Java que quieren dominar la Inteligencia Artificial. 
+        Desde fundamentos hasta implementación en producción.
+      </p>
+      
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number">4</span>
+          <div class="stat-label">Guías Especializadas</div>
+        </div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <div class="stat-label">Semanas de Formación</div>
+        </div>
+        <div class="stat">
+          <span class="stat-number">50+</span>
+          <div class="stat-label">Recursos y Herramientas</div>
+        </div>
+        <div class="stat">
+          <span class="stat-number">90</span>
+          <div class="stat-label">Días para Monetizar</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="resources-grid">
+      <!-- Hoja de Ruta Completa -->
+      <div class="resource-card">
+        <div class="resource-icon icon-roadmap">🗺️</div>
+        <h2 class="resource-title">Hoja de Ruta Completa</h2>
+        <div class="resource-meta">
+          <span class="resource-type">Plan Estructurado</span>
+          <span class="resource-duration">8 semanas</span>
+        </div>
+        <p class="resource-description">
+          Plan detallado de 8 semanas para dominar IA desde Java. Incluye lecturas clave, recursos prácticos, 
+          casos de uso y un roadmap paso a paso desde fundamentos hasta producción.
+        </p>
+        <div class="features">
+          <span class="feature-tag">Papers esenciales</span>
+          <span class="feature-tag">SDKs Java</span>
+          <span class="feature-tag">RAG & Vector DBs</span>
+          <span class="feature-tag">Seguridad</span>
+        </div>
+        <a href="Ia_EntrenamientoFull_for_Java_Developer.html" class="resource-link">
+          Acceder al Plan Completo →
+        </a>
+      </div>
+
+      <!-- Guía de Entrenamiento -->
+      <div class="resource-card">
+        <div class="resource-icon icon-training">📚</div>
+        <h2 class="resource-title">Guía de Entrenamiento</h2>
+        <div class="resource-meta">
+          <span class="resource-type">Formación Práctica</span>
+          <span class="resource-duration">Navegable</span>
+        </div>
+        <p class="resource-description">
+          Hoja de ruta navegable con fundamentos de LLMs, integración en JVM, RAG, búsqueda vectorial 
+          y tooling de backend. Recursos open source y ejemplos prácticos.
+        </p>
+        <div class="features">
+          <span class="feature-tag">DJL & ONNX</span>
+          <span class="feature-tag">LangChain4j</span>
+          <span class="feature-tag">Spring AI</span>
+          <span class="feature-tag">MLOps</span>
+        </div>
+        <a href="Ia_Entrenamiento_for_Java_Developer.html" class="resource-link">
+          Comenzar Entrenamiento →
+        </a>
+      </div>
+
+      <!-- Oportunidades de Mercado -->
+      <div class="resource-card">
+        <div class="resource-icon icon-opportunities">💼</div>
+        <h2 class="resource-title">Oportunidades de Mercado</h2>
+        <div class="resource-meta">
+          <span class="resource-type">Análisis Estratégico</span>
+          <span class="resource-duration">90 días ROI</span>
+        </div>
+        <p class="resource-description">
+          Análisis de nichos prometedores, estimaciones de mercado, barreras de entrada y plan de 90 días 
+          para monetizar. Enfoque en máximo ROI con mínimo aprendizaje incremental.
+        </p>
+        <div class="features">
+          <span class="feature-tag">Nichos rentables</span>
+          <span class="feature-tag">Plan 90 días</span>
+          <span class="feature-tag">Análisis ROI</span>
+          <span class="feature-tag">Estrategia comercial</span>
+        </div>
+        <a href="OportunitiJavaIA_V2.html" class="resource-link">
+          Explorar Oportunidades →
+        </a>
+      </div>
+
+      <!-- Herramientas y SDKs -->
+      <div class="resource-card">
+        <div class="resource-icon icon-tools">🛠️</div>
+        <h2 class="resource-title">Herramientas y SDKs</h2>
+        <div class="resource-meta">
+          <span class="resource-type">Referencia Técnica</span>
+          <span class="resource-duration">Consulta rápida</span>
+        </div>
+        <p class="resource-description">
+          Catálogo completo de herramientas, frameworks, SDKs y plataformas para integrar IA en Java. 
+          Desde LLMs hasta MLOps, con casos de uso empresariales concretos.
+        </p>
+        <div class="features">
+          <span class="feature-tag">OpenAI SDK</span>
+          <span class="feature-tag">Vector DBs</span>
+          <span class="feature-tag">Computer Vision</span>
+          <span class="feature-tag">Cloud AI</span>
+        </div>
+        <a href="javaIA.html" class="resource-link">
+          Ver Herramientas →
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="Ia_EntrenamientoFull_for_Java_Developer.html">Plan Completo</a>
+        <a href="Ia_Entrenamiento_for_Java_Developer.html">Guía de Entrenamiento</a>
+        <a href="OportunitiJavaIA_V2.html">Oportunidades</a>
+        <a href="javaIA.html">Herramientas</a>
+      </div>
+      <p>
+        © 2024 IA para Java Developers. Recursos curados para acelerar tu transición hacia la Inteligencia Artificial.<br>
+        <small>Todos los recursos enlazados son de acceso libre (papers arXiv, repos GitHub y documentación oficial).</small>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Añadir efectos de hover suaves
+    document.querySelectorAll('.resource-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-6px)';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Animación de entrada suave
+    window.addEventListener('load', () => {
+      const cards = document.querySelectorAll('.resource-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        
+        setTimeout(() => {
+          card.style.transition = 'all 0.6s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 150);
+      });
+    });
+  </script>
+</body>
+</html>

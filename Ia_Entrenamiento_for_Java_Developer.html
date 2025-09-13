@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hoja de Ruta IA para Developers Java</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #0f1620;
+      --muted: #96a2b4;
+      --text: #e8eef6;
+      --accent: #5fd4ff;
+      --accent-2: #9d79ff;
+      --card: #121a25;
+      --border: #1e2a3a;
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; line-height:1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top:0; z-index: 20;
+      background: linear-gradient(180deg, rgba(15,22,32,0.98), rgba(15,22,32,0.88));
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 18px; }
+    .title { display:flex; align-items:center; gap:14px; }
+    .title h1 { margin:0; font-size: 1.25rem; letter-spacing: .4px; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .nav a {
+      display:inline-block; padding:8px 12px; border:1px solid var(--border);
+      border-radius: 999px; background: #101826;
+      font-size:.88rem; color: var(--text); opacity:.9;
+    }
+    .nav a:hover { background: #0f1a2a; }
+    .hero {
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(95, 212, 255, .08), transparent),
+                  radial-gradient(1200px 600px at 80% -20%, rgba(157, 121, 255, .1), transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .hero h2 { font-size: 1.6rem; margin: 8px 0 6px; }
+    .hero p { color: var(--muted); margin: 0 0 8px; }
+    .grid { display:grid; gap:14px; grid-template-columns: repeat(12, 1fr); }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    @media (max-width: 900px) {
+      .col-6 { grid-column: span 12; }
+      .col-4 { grid-column: span 12; }
+    }
+    section { padding: 20px 0; border-bottom:1px dashed var(--border); }
+    h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .card h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .badge {
+      display:inline-block; font-size: .75rem; padding: 2px 8px; border:1px solid var(--border);
+      border-radius: 999px; color: var(--muted);
+    }
+    .stack { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .kpis { display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; }
+    .kpi { background:#0d141f; border:1px solid var(--border); padding:10px 12px; border-radius:12px; }
+    .check { color: var(--ok); }
+    .warn  { color: var(--warn); }
+    ul.clean { margin:8px 0 0 18px; }
+    .foot { color: var(--muted); font-size:.85rem; padding: 20px 0 60px; }
+    .cards { display:grid; gap:12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .week { border-left: 3px solid var(--accent-2); padding-left: 10px; }
+    .usecase-tag { font-size:.75rem; opacity:.85; }
+    .okpill { background: rgba(46, 204, 113, .12); border:1px solid rgba(46, 204, 113, .4); color:#a4f5c3; }
+    .warnpill { background: rgba(241, 196, 15, .12); border:1px solid rgba(241, 196, 15, .4); color:#fce9a1; }
+    .accentpill { background: rgba(95, 212, 255, .12); border:1px solid rgba(95, 212, 255, .35); color:#ccf3ff; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+    .chips .chip { padding:4px 8px; border:1px solid var(--border); border-radius:999px; font-size:.72rem; color:var(--muted); }
+    .two-col { columns: 2; column-gap: 16px; }
+    @media (max-width: 900px){ .two-col { columns: 1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.9L18.18 22 12 18.77 5.82 22 7 14.17l-5-4.9 6.91-1.01L12 2z" stroke="currentColor"/></svg>
+        <h1>IA para Developers Java — Hoja de Ruta Navegable</h1>
+      </div>
+      <nav class="nav">
+        <a href="#resumen">Resumen ejecutivo</a>
+        <a href="#prioridades">Prioridades de lectura</a>
+        <a href="#recursos">Recursos prácticos</a>
+        <a href="#plan">Plan de acción (semanas)</a>
+        <a href="#casos">Casos de uso</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <h2>Objetivo</h2>
+      <p class="muted">Acelerar a un developer Java hacia la integración efectiva de IA en productos reales, con foco en LLMs, RAG, inferencia eficiente en JVM y búsqueda vectorial.</p>
+      <div class="kpis">
+        <div class="kpi"><strong>Resultado</strong><br/><span class="muted">PoC en prod (8 semanas)</span></div>
+        <div class="kpi"><strong>Stack</strong><br/><span class="muted">Java + DJL/ONNX + Vector DB</span></div>
+        <div class="kpi"><strong>Enfoque</strong><br/><span class="muted">RAG, agentes, evaluación</span></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="resumen">
+      <h3>Resumen ejecutivo — Áreas prioritarias</h3>
+      <div class="grid">
+        <div class="col-6 card">
+          <h4>1) Fundamentos de LLMs</h4>
+          <p class="muted">Transformers, embeddings, atención, fine-tuning ligero (LoRA), compresión y evaluación.</p>
+          <div class="chips">
+            <span class="chip">Transformers</span><span class="chip">LoRA/PEFT</span><span class="chip">Embeddings</span><span class="chip">Evaluación</span>
+          </div>
+        </div>
+        <div class="col-6 card">
+          <h4>2) Integración en JVM</h4>
+          <p class="muted">Inferencia con <strong>DJL</strong> o <strong>ONNX Runtime (Java)</strong>, y <strong>TensorFlow Java</strong> cuando aplique.</p>
+          <div class="chips">
+            <span class="chip">DJL</span><span class="chip">ONNX Runtime</span><span class="chip">TF Java</span>
+          </div>
+        </div>
+        <div class="col-6 card">
+          <h4>3) RAG &amp; Búsqueda Vectorial</h4>
+          <p class="muted">Pipelines de ingestión, chunking, embeddings, almacenamiento vectorial, re-ranking y trazabilidad.</p>
+          <div class="chips">
+            <span class="chip">OpenSearch KNN</span><span class="chip">Milvus/Qdrant</span><span class="chip">Lucene Vector</span>
+          </div>
+        </div>
+        <div class="col-6 card">
+          <h4>4) Tooling de Backend</h4>
+          <p class="muted">Orquestación (LangChain4j, Spring AI), observabilidad, evaluación (MMLU, task-based), y seguridad.</p>
+          <div class="chips">
+            <span class="chip">LangChain4j</span><span class="chip">Spring AI</span><span class="chip">Evaluación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prioridades">
+      <h3>Prioridades de lectura (papers & datasets de acceso libre)</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>Papers clave</h4>
+          <ul class="clean">
+            <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a></li>
+            <li><a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT: Pre-training of Deep Bidirectional Transformers (Devlin et al., 2018)</a></li>
+            <li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT / RLHF (Ouyang et al., 2022)</a></li>
+            <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation (RAG) (Lewis et al., 2020)</a></li>
+            <li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation (Hu et al., 2021)</a></li>
+            <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention (Dao et al., 2022)</a></li>
+            <li><a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">LLaMA 2 (Touvron et al., 2023)</a></li>
+            <li><a href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener">Mistral 7B (Jiang et al., 2023)</a></li>
+            <li><a href="https://arxiv.org/abs/1910.01108" target="_blank" rel="noopener">DistilBERT (Sanh et al., 2019)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Datasets recomendados</h4>
+          <ul class="clean">
+            <li><a href="https://arxiv.org/abs/2101.00027" target="_blank" rel="noopener">The Pile (paper)</a> — <a href="https://huggingface.co/datasets/EleutherAI/the_pile" target="_blank" rel="noopener">HF Dataset</a></li>
+            <li><a href="https://www.tensorflow.org/datasets/catalog/c4" target="_blank" rel="noopener">C4 (Colossal Clean Crawled Corpus)</a></li>
+            <li><a href="https://huggingface.co/datasets/wikitext" target="_blank" rel="noopener">WikiText-103</a></li>
+            <li><a href="https://dumps.wikimedia.org/" target="_blank" rel="noopener">Wikipedia Dumps</a></li>
+            <li><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU (paper)</a> — <a href="https://huggingface.co/datasets/hendrycks_test" target="_blank" rel="noopener">HF Dataset</a></li>
+            <li><a href="https://arxiv.org/abs/1606.05250" target="_blank" rel="noopener">SQuAD (paper)</a> — <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">Dataset</a></li>
+            <li><a href="https://arxiv.org/abs/1804.07461" target="_blank" rel="noopener">GLUE (paper)</a> — <a href="https://gluebenchmark.com/tasks" target="_blank" rel="noopener">Tareas</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h3>Recursos prácticos (SDKs, frameworks, herramientas — open source / libre acceso)</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Deep Java Library (DJL)</h4>
+          <p class="muted">Inferencia y entrenamiento ligero en Java con motores múltiples (PyTorch, TensorFlow, ONNX). Ideal para cargar modelos y hacer serving directo en JVM.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://docs.djl.ai/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/deepjavalibrary/djl" target="_blank" rel="noopener">GitHub</a></span>
+            <span class="badge"><a href="https://github.com/deepjavalibrary/djl-model-zoo" target="_blank" rel="noopener">Model Zoo</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>ONNX Runtime (Java)</h4>
+          <p class="muted">Runtime de inferencia de alto rendimiento con bindings para Java. Convierte modelos a ONNX y sirve en JVM.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://onnxruntime.ai/docs/api/java/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>TensorFlow Java</h4>
+          <p class="muted">APIs oficiales de TensorFlow para la JVM. Adecuado para inferencia de modelos exportados y pipelines ML clásicos.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://www.tensorflow.org/jvm" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/tensorflow/java" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>LangChain4j</h4>
+          <p class="muted">Orquestación de LLMs en Java: prompts, memoria, herramientas, RAG. Integraciones con múltiples proveedores y modelos self-hosted.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://github.com/langchain4j/langchain4j" target="_blank" rel="noopener">GitHub</a></span>
+            <span class="badge"><a href="https://docs.langchain4j.dev/" target="_blank" rel="noopener">Docs</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Spring AI</h4>
+          <p class="muted">Proyecto de Spring para integrar LLMs/embeddings/RAG en aplicaciones Spring Boot con configuraciones idiomáticas.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://spring.io/projects/spring-ai" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/spring-projects/spring-ai" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Quarkus + LangChain4j</h4>
+          <p class="muted">Extensión para construir servicios nativos y ligeros con Quarkus, orientados a RAG/LLM.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://github.com/quarkiverse/quarkus-langchain4j" target="_blank" rel="noopener">GitHub</a></span>
+            <span class="badge"><a href="https://quarkus.io/" target="_blank" rel="noopener">Quarkus</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Apache Lucene (Vectores KNN)</h4>
+          <p class="muted">Búsqueda vectorial embebida en JVM (KNN, HNSW) sin servidor externo.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://lucene.apache.org/core/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://lucene.apache.org/core/9_10_0/core/org/apache/lucene/document/VectorField.html" target="_blank" rel="noopener">API VectorField</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>OpenSearch (k-NN Vector Search)</h4>
+          <p class="muted">Cluster de búsqueda full‑text + vectorial 100% open source con plugin k-NN (FAISS/HNSW bajo el capó).</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://opensearch.org/docs/latest/search-plugins/knn/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/opensearch-project" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Milvus</h4>
+          <p class="muted">Base de datos vectorial escalable para RAG, con clientes Java (gRPC/REST).</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://milvus.io/docs" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/milvus-io/milvus" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Qdrant</h4>
+          <p class="muted">Vector DB open source con filtrado estructurado, compresión y búsquedas híbridas; bindings gRPC/REST.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://qdrant.tech/documentation/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Deeplearning4j (DL4J) &amp; ND4J</h4>
+          <p class="muted">Stack de deep learning para Java/Scala con operaciones numéricas en ND4J.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://deeplearning4j.konduit.ai/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/deeplearning4j/deeplearning4j" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Tribuo</h4>
+          <p class="muted">Librería ML de Oracle para JVM con pipelines, métricas y modelos clásicos.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://tribuo.org/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/oracle/tribuo" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>SMILE</h4>
+          <p class="muted">Algoritmos ML/ETL/visualización para Java; útil para tareas clásicas y estadísticas.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://haifengl.github.io/" target="_blank" rel="noopener">Docs</a></span>
+            <span class="badge"><a href="https://github.com/haifengl/smile" target="_blank" rel="noopener">GitHub</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Ollama (self‑hosted LLMs)</h4>
+          <p class="muted">Servir modelos locales de forma simple y llamarlos desde Java vía HTTP.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">GitHub</a></span>
+            <span class="badge"><a href="https://ollama.com/library" target="_blank" rel="noopener">Modelos</a></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Hugging Face (Hub &amp; TGI)</h4>
+          <p class="muted">Descarga de modelos abiertos, Text Generation Inference (serving) y datasets libres.</p>
+          <div class="stack">
+            <span class="badge accentpill"><a href="https://huggingface.co/docs/hub/index" target="_blank" rel="noopener">Docs Hub</a></span>
+            <span class="badge"><a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">TGI GitHub</a></span>
+            <span class="badge"><a href="https://huggingface.co/datasets" target="_blank" rel="noopener">Datasets</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <h3>Plan de acción (8 semanas)</h3>
+      <div class="grid">
+        <div class="col-6 card week">
+          <h4>Semana 1 — Fundamentos prácticos</h4>
+          <ul class="clean">
+            <li>Leer “Attention Is All You Need” (resumen + atención multi-cabeza).</li>
+            <li>Repasar embeddings y tokenización (BPE/WordPiece). </li>
+            <li>Instalar DJL y ejecutar un modelo de embeddings en local.</li>
+            <li class="muted">Entregable: script Java que genera embeddings para texto.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 2 — RAG 101</h4>
+          <ul class="clean">
+            <li>Montar vector DB (Lucene KNN o Qdrant/Milvus).</li>
+            <li>Pipeline de ingestión + chunking + metadata.</li>
+            <li>Primera consulta RAG con re-ranking básico.</li>
+            <li class="muted">Entregable: servicio REST “/ask” con RAG.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 3 — Orquestación</h4>
+          <ul class="clean">
+            <li>Probar LangChain4j o Spring AI con tu backend.</li>
+            <li>Agregar herramientas (búsqueda, funciones) y memoria.</li>
+            <li class="muted">Entregable: agente que usa RAG + tool calling.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 4 — Serving &amp; rendimiento</h4>
+          <ul class="clean">
+            <li>Probar ONNX Runtime / TGI para inferencia eficiente.</li>
+            <li>Batching, streaming y timeouts.</li>
+            <li class="muted">Entregable: pruebas de latencia/throughput.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 5 — Evaluación</h4>
+          <ul class="clean">
+            <li>Definir métricas de negocio + métricas automáticas (e.g., Rouge, BLEU, exact match).</li>
+            <li>Evaluación de RAG (groundedness, precisión, cobertura).</li>
+            <li class="muted">Entregable: dashboard simple con KPIs.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 6 — Fine‑tuning ligero</h4>
+          <ul class="clean">
+            <li>Explorar LoRA/PEFT sobre modelos abiertos (LLaMA‑2, Mistral).</li>
+            <li>Exportar a ONNX o servir vía TGI/Ollama.</li>
+            <li class="muted">Entregable: modelo adaptado a tu dominio.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 7 — Seguridad &amp; confiabilidad</h4>
+          <ul class="clean">
+            <li>Mitigaciones de prompt injection, rate limiting, sanitización.</li>
+            <li>Controles de privacidad y trazabilidad (citas de RAG).</li>
+            <li class="muted">Entregable: checklist de seguridad aplicado.</li>
+          </ul>
+        </div>
+        <div class="col-6 card week">
+          <h4>Semana 8 — Hardening &amp; producción</h4>
+          <ul class="clean">
+            <li>Observabilidad (logs estructurados, latencias, costos).</li>
+            <li>Canary, rollback y pruebas de carga.</li>
+            <li class="muted">Entregable: PoC en entorno productivo.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted">Tip: mantén un repositorio mono para el PoC (infra IaC + servicio Java + evaluaciones).</p>
+    </section>
+
+    <section id="casos">
+      <h3>Casos de uso de alto impacto</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Asistentes de documentación técnica</h4>
+          <p class="muted">RAG sobre manuales, APIs y ADRs internos con citación obligatoria.</p>
+          <span class="badge okpill usecase-tag">ROI rápido</span>
+        </div>
+        <div class="card">
+          <h4>Automatización de soporte (Nivel 1)</h4>
+          <p class="muted">Chat multicanal con handoff humano y detección de riesgo.</p>
+          <span class="badge okpill usecase-tag">Reducción de tickets</span>
+        </div>
+        <div class="card">
+          <h4>Procesamiento de documentos</h4>
+          <p class="muted">Extracción estructurada (facturas, contratos) + validación con reglas.</p>
+          <span class="badge accentpill usecase-tag">Operaciones</span>
+        </div>
+        <div class="card">
+          <h4>Generación de pruebas &amp; QA</h4>
+          <p class="muted">Síntesis de casos de prueba, mocks y escenarios a partir de requisitos.</p>
+          <span class="badge accentpill usecase-tag">Calidad</span>
+        </div>
+        <div class="card">
+          <h4>Búsqueda semántica en código</h4>
+          <p class="muted">Embeddings en repositorios para localizar usos, APIs y riesgos.</p>
+          <span class="badge warnpill usecase-tag">Desarrollador</span>
+        </div>
+        <div class="card">
+          <h4>Detección de fraude/anomalías</h4>
+          <p class="muted">Modelos supervisados + reglas + RAG para investigación asistida.</p>
+          <span class="badge warnpill usecase-tag">Finanzas</span>
+        </div>
+      </div>
+      <p class="muted">Prioriza casos donde el “ground truth” es fácil de obtener y medir, y los flujos ya existen.</p>
+    </section>
+
+    <section>
+      <h3>Ejemplos de enlaces rápidos (copiar/pegar)</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Embeddings en Java con DJL</h4>
+          <ul class="clean">
+            <li><a href="https://docs.djl.ai/docs/find_model.html" target="_blank" rel="noopener">Cargar modelos</a></li>
+            <li><a href="https://docs.djl.ai/examples/text_embedding.html" target="_blank" rel="noopener">Ejemplo de embeddings</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>ONNX Runtime Java</h4>
+          <ul class="clean">
+            <li><a href="https://onnxruntime.ai/docs/api/java/#install" target="_blank" rel="noopener">Instalación</a></li>
+            <li><a href="https://onnxruntime.ai/docs/api/java/org/ai/onnxruntime/package-summary.html" target="_blank" rel="noopener">Javadoc</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Vector DB</h4>
+          <ul class="clean">
+            <li><a href="https://opensearch.org/docs/latest/search-plugins/knn/index/" target="_blank" rel="noopener">OpenSearch k-NN</a></li>
+            <li><a href="https://milvus.io/docs/install-overview.md" target="_blank" rel="noopener">Milvus instalación</a></li>
+            <li><a href="https://qdrant.tech/documentation/quick-start/" target="_blank" rel="noopener">Qdrant quick start</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Orquestación</h4>
+          <ul class="clean">
+            <li><a href="https://docs.langchain4j.dev/tutorials/getting-started/" target="_blank" rel="noopener">LangChain4j — Getting started</a></li>
+            <li><a href="https://docs.spring.io/spring-ai/reference/" target="_blank" rel="noopener">Spring AI — Reference</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <p>Curado para developers Java. Todos los recursos enlazados son de acceso libre (papers arXiv, repos GitHub y docs oficiales). Ajusta el plan según tus necesidades y restricciones de compliance.</p>
+    </div>
+  </main>
+</body>
+</html>

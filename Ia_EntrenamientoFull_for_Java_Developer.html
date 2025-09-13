@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IA — Hoja de Ruta Completa para Java Developers</title>
+  <style>
+    :root{
+      --bg:#0b1016; --card:#0f1720; --muted:#95a3b8; --text:#eaf2fb;
+      --accent:#66e0ff; --accent2:#a27bff; --border:#172233;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--text); line-height:1.5}
+    .wrap{max-width:1100px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:0;font-size:1.2rem}
+    p.lead{color:var(--muted);margin:6px 0 16px}
+    nav a{color:var(--accent);text-decoration:none;margin-left:12px;font-size:.95rem}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .col-6{grid-column:span 6}
+    .col-12{grid-column:span 12}
+    @media(max-width:900px){.col-6{grid-column:span 12}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+    h2{margin:0 0 8px;font-size:1.05rem}
+    h3{margin:0 0 10px}
+    a.link{color:var(--accent);}
+    ul.clean{margin:8px 0 0 18px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-size:.85rem}
+    .code{background:#07101a;padding:6px 8px;border-radius:6px;font-family:monospace;font-size:.85rem;border:1px solid #0d2a33}
+    footer{color:var(--muted);margin-top:18px;font-size:.88rem}
+    .section-title{display:flex;align-items:center;gap:10px}
+    .small{font-size:.9rem;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>IA Aplicada — Hoja de Ruta Completa para Java Developers</h1>
+        <p class="lead">Resumen accionable: leer, integrar y desplegar modelos y pipelines de IA desde Java (SDKs, microservicios y DB vectoriales).</p>
+      </div>
+      <nav>
+        <a href="#resumen">Resumen</a>
+        <a href="#lecturas">Lecturas</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#plan">Plan 8 semanas</a>
+        <a href="#casos">Casos de uso</a>
+      </nav>
+    </header>
+
+    <section id="resumen" style="margin-top:18px">
+      <div class="card">
+        <div class="section-title"><h2>Resumen ejecutivo — Prioridades</h2></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <div class="card" style="padding:10px;border-radius:10px;min-width:220px">
+            <strong>1. Integración práctica</strong>
+            <p class="small">Aprende a consumir LLMs vía SDKs (OpenAI Java SDK, Azure/OpenAI, Vertex AI Java), y a servir modelos locales con DJL/ONNX/TGI.</p>
+          </div>
+          <div class="card" style="padding:10px;border-radius:10px;min-width:220px">
+            <strong>2. RAG & búsqueda vectorial</strong>
+            <p class="small">Embeddings + vector DB (Lucene, Qdrant, Milvus, OpenSearch) y pipelines de ingestión.</p>
+          </div>
+          <div class="card" style="padding:10px;border-radius:10px;min-width:220px">
+            <strong>3. Orquestación y seguridad</strong>
+            <p class="small">LangChain4j / Spring AI para patrones (prompts, herramientas, memoria). Mitigar prompt injection y privacidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lecturas" style="margin-top:18px">
+      <h3>Lecturas clave (priorizadas por relevancia práctica)</h3>
+      <div class="grid" style="margin-top:10px">
+        <div class="col-6 card">
+          <h2>Papers esenciales (lectura técnica)</h2>
+          <ul class="clean">
+            <li><a class="link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need — Vaswani et al., 2017</a> — Fundamento de Transformers.</li>
+            <li><a class="link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation (RAG) — Lewis et al., 2020</a> — Patrón RAG para respuestas «grounded».</li>
+            <li><a class="link" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA — Low-Rank Adaptation (Hu et al., 2021)</a> — Fine‑tuning eficiente (útil para adaptar modelos abiertos).</li>
+            <li><a class="link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT / RLHF — Ouyang et al., 2022</a> — Relevante para diseño de prompts y feedback humano.</li>
+            <li><a class="link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention — optimizaciones de atención (Dao et al.)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Lecturas prácticas y datasets</h2>
+          <ul class="clean">
+            <li><a class="link" href="https://huggingface.co/datasets/EleutherAI/the_pile" target="_blank" rel="noopener">The Pile — HF dataset</a> — recurso para pretraining/experimentos.</li>
+            <li><a class="link" href="https://huggingface.co/datasets/wikitext" target="_blank" rel="noopener">WikiText-103 — dataset</a></li>
+            <li><a class="link" href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">SQuAD — QA dataset</a></li>
+            <li><a class="link" href="https://gluebenchmark.com/tasks" target="_blank" rel="noopener">GLUE — benchmark</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" style="margin-top:18px">
+      <h3>Recursos prácticos para integración en Java</h3>
+      <p class="small">Enlaces seleccionados a SDKs, frameworks y herramientas con ejemplos concretos de uso desde JVM.</p>
+      <div class="cards">
+        <div class="card">
+          <strong>OpenAI Java SDK</strong>
+          <p class="small">Cliente oficial para consumir modelos OpenAI (completions, chat, embeddings, function calling).</p>
+          <div class="small"><a class="link" href="https://github.com/openai/openai-java" target="_blank" rel="noopener">GitHub — openai-java</a> • <a class="link" href="https://platform.openai.com/docs/api-reference" target="_blank" rel="noopener">Docs API</a></div>
+        </div>
+        <div class="card">
+          <strong>Azure OpenAI Java</strong>
+          <p class="small">SDK Java adaptado al servicio Azure OpenAI (útil para enterprise con compliance).</p>
+          <div class="small"><a class="link" href="https://learn.microsoft.com/en-us/java/api/overview/azure/ai-openai-readme?view=azure-java-preview" target="_blank" rel="noopener">Docs Azure OpenAI (Java)</a></div>
+        </div>
+        <div class="card">
+          <strong>Vertex AI — Java client</strong>
+          <p class="small">Google Vertex AI ofrece clientes Java para generación y embeddings (Gen AI + modelos AutoML/custom).</p>
+          <div class="small"><a class="link" href="https://cloud.google.com/vertex-ai/generative-ai/docs/reference/libraries" target="_blank" rel="noopener">Vertex AI client libraries</a> • <a class="link" href="https://github.com/googleapis/java-aiplatform" target="_blank" rel="noopener">GitHub — java-aiplatform</a></div>
+        </div>
+        <div class="card">
+          <strong>LangChain4j</strong>
+          <p class="small">Orquestación de LLMs en Java (prompts, memoria, agentes, RAG).</p>
+          <div class="small"><a class="link" href="https://langchain4j.github.io/langchain4j/" target="_blank" rel="noopener">Docs LangChain4j</a> • <a class="link" href="https://github.com/langchain4j/langchain4j" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="card">
+          <strong>Spring AI</strong>
+          <p class="small">Integración idiomática con Spring Boot para llamar a APIs de modelos y manejar streaming/embeddings.</p>
+          <div class="small"><a class="link" href="https://docs.spring.io/spring-ai/reference/index.html" target="_blank" rel="noopener">Docs Spring AI</a> • <a class="link" href="https://github.com/spring-projects/spring-ai" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="card">
+          <strong>Deep Java Library (DJL)</strong>
+          <p class="small">Carga y serving de modelos (PyTorch, TensorFlow, ONNX) directamente en JVM; incluye ejemplos de embeddings.</p>
+          <div class="small"><a class="link" href="https://docs.djl.ai/" target="_blank" rel="noopener">Docs DJL</a> • <a class="link" href="https://github.com/deepjavalibrary/djl" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="card">
+          <strong>ONNX Runtime Java</strong>
+          <p class="small">Bindings Java para ejecutar modelos ONNX en JVM (alto rendimiento, GPU support).</p>
+          <div class="small"><a class="link" href="https://onnxruntime.ai/docs/get-started/with-java.html" target="_blank" rel="noopener">ONNX Runtime Java — Get started</a> • <a class="link" href="https://javadoc.io/doc/com.microsoft.onnxruntime/onnxruntime/latest/index.html" target="_blank" rel="noopener">Javadoc</a></div>
+        </div>
+        <div class="card">
+          <strong>Vector DBs (Qdrant, Milvus, OpenSearch, Lucene)</strong>
+          <p class="small">Almacenamiento y búsqueda vectorial; elige según requisitos (embebido JVM vs servicio separado).</p>
+          <div class="small">
+            <a class="link" href="https://qdrant.tech/documentation/" target="_blank" rel="noopener">Qdrant Docs</a> •
+            <a class="link" href="https://milvus.io/docs" target="_blank" rel="noopener">Milvus Docs</a> •
+            <a class="link" href="https://opensearch.org/docs/latest/search-plugins/knn/" target="_blank" rel="noopener">OpenSearch k-NN</a> •
+            <a class="link" href="https://lucene.apache.org/core/" target="_blank" rel="noopener">Apache Lucene</a>
+          </div>
+        </div>
+        <div class="card">
+          <strong>Text Generation Inference (TGI) &amp; Ollama</strong>
+          <p class="small">Servir modelos de generación localmente y llamar desde Java vía HTTP (útil para self‑hosted).</p>
+          <div class="small"><a class="link" href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">TGI GitHub</a> • <a class="link" href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama GitHub</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" style="margin-top:18px">
+      <h3>Plan de acción — 8 semanas (orientado a Java)</h3>
+      <div class="grid" style="margin-top:10px">
+        <div class="col-6 card">
+          <h2>Semana 1 — Fundamentos & entorno</h2>
+          <ul class="clean">
+            <li>Leer resumen de <em>Attention Is All You Need</em>. Entender tokenización y embeddings.</li>
+            <li>Configurar proyecto Spring Boot / Quarkus y añadir dependencias: OpenAI Java SDK, DJL.</li>
+            <li>Entregable: endpoint /embeddings que devuelve vectores para texto.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 2 — Búsqueda vectorial</h2>
+          <ul class="clean">
+            <li>Levantar Qdrant o Lucene (local) y cargar embeddings de ejemplo.</li>
+            <li>Implementar operaciones: indexar, buscar, re-rank.</li>
+            <li>Entregable: servicio REST /search que retorna pasajes relevantes.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 3 — RAG simple</h2>
+          <ul class="clean">
+            <li>Combinar embeddings+vector search con LLM (OpenAI/Vertex) para RAG.</li>
+            <li>Implementar prompt template y control de contexto (chunking).</li>
+            <li>Entregable: /ask que responde con citas y enlaces a la fuente.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 4 — Orquestación y agentes</h2>
+          <ul class="clean">
+            <li>Integrar LangChain4j o patrones en Spring AI para memoria y herramientas.</li>
+            <li>Crear un agente simple con tool-calling (búsqueda + ejecución de consulta).</li>
+            <li>Entregable: agente que puede consultar DB y ejecutar comandos controlados.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 5 — Serving & rendimiento</h2>
+          <ul class="clean">
+            <li>Probar ONNX Runtime / DJL para inferencia local (latencia y batch).</li>
+            <li>Implementar timeout, circuit breaker, y métricas básicas.</li>
+            <li>Entregable: report de latencia/throughput.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 6 — Fine-tuning ligero</h2>
+          <ul class="clean">
+            <li>Explorar LoRA/PEFT en modelos opensource; adaptar a dominio.</li>
+            <li>Exportar y servir en TGI u ONNX si aplica.</li>
+            <li>Entregable: modelo adaptado e integrado en PoC.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 7 — Seguridad, privacidad y pruebas</h2>
+          <ul class="clean">
+            <li>Mitigar prompt injection; privacidad de datos; logging y trazabilidad de RAG.</li>
+            <li>Pruebas automáticas de regresión en outputs del LLM.</li>
+            <li>Entregable: checklist + tests integrados.</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h2>Semana 8 — Producción y monitoreo</h2>
+          <ul class="clean">
+            <li>Canary deploy, métricas (latencia, coste por request) y alertas.</li>
+            <li>Documentar arquitectura y escenarios de rollback.</li>
+            <li>Entregable: despliegue canary y runbook.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos" style="margin-top:18px">
+      <h3>Casos de uso concretos y alto ROI</h3>
+      <div class="cards" style="margin-top:8px">
+        <div class="card">
+          <strong>1. Asistente de documentación para desarrolladores</strong>
+          <p class="small">RAG sobre repositorios, con búsqueda semántica en código y snippets. Beneficio: reduce tiempo de onboarding y debugging.</p>
+        </div>
+        <div class="card">
+          <strong>2. Soporte automatizado con escalado humano</strong>
+          <p class="small">Sistema híbrido: LLM para respuestas comunes + handoff a humanos. Beneficio: menos tickets y TTR.</p>
+        </div>
+        <div class="card">
+          <strong>3. Extracción y validación de contratos/facturas</strong>
+          <p class="small">Pipelines que combinan OCR, NER y RAG para asegurar respuestas verificables.</p>
+        </div>
+        <div class="card">
+          <strong>4. Generación de pruebas & QA</strong>
+          <p class="small">Generar escenarios de prueba a partir de especificaciones; integrar en CI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Recursos rápidos — enlaces para copiar y probar</h3>
+      <div class="card" style="margin-top:10px">
+        <div class="small">
+          <strong>OpenAI Java SDK:</strong> https://github.com/openai/openai-java<br/>
+          <strong>OpenAI API docs:</strong> https://platform.openai.com/docs/api-reference<br/>
+          <strong>Vertex AI Java:</strong> https://cloud.google.com/vertex-ai/generative-ai/docs/reference/libraries<br/>
+          <strong>Spring AI:</strong> https://docs.spring.io/spring-ai/reference/index.html<br/>
+          <strong>LangChain4j:</strong> https://langchain4j.github.io/langchain4j/<br/>
+          <strong>DJL:</strong> https://docs.djl.ai/<br/>
+          <strong>ONNX Runtime Java:</strong> https://onnxruntime.ai/docs/get-started/with-java.html<br/>
+          <strong>Qdrant:</strong> https://qdrant.tech/documentation/<br/>
+          <strong>Milvus:</strong> https://milvus.io/docs<br/>
+          <strong>RAG paper:</strong> https://arxiv.org/abs/2005.11401<br/>
+          <strong>LoRA paper:</strong> https://arxiv.org/abs/2106.09685
+        </div>
+      </div>
+    </section>
+
+    <footer class="small" style="margin-top:18px">
+      <p>Archivo generado: hoja de ruta enfocada en acciones prácticas para Java Developers que integran IA. Todos los enlaces apuntan a recursos de acceso libre (arXiv, GitHub, documentación oficial).</p>
+      <p>¿Quieres que lo adapte por industria (finanzas, healthcare, e‑commerce) o por framework (Spring Boot vs Quarkus)?</p>
+    </footer>
+  </div>
+</body>
+</html>
